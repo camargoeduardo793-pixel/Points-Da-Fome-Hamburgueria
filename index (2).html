@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Points da Fome - Cardápio Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        body { background-color: #0d0d0d; color: white; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+        
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed; inset: 0; background: #0d0d0d;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 9999; transition: opacity 0.8s ease, visibility 0.8s; padding: 20px;
+        }
+        .logo-animada {
+            font-size: 3.5rem; line-height: 1; font-weight: 900; font-style: italic;
+            color: #b91c1c; text-transform: uppercase; letter-spacing: -2px;
+            animation: logoEntrada 1s ease-out forwards;
+        }
+        .slogan-animado {
+            font-size: 1.1rem; color: #eab308; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 3px; text-align: center;
+            margin-top: 15px; opacity: 0; animation: fadeIn 1.5s ease-out 0.5s forwards;
+        }
+        @keyframes logoEntrada { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .hidden-splash { opacity: 0; visibility: hidden; }
+
+        /* Estilização Profissional */
+        .item-card { background: #1a1a1a; border-radius: 15px; border-left: 5px solid #eab308; transition: 0.3s; }
+        .badge-number { background: #eab308; color: black; padding: 2px 8px; border-radius: 6px; font-weight: 800; font-size: 12px; margin-right: 8px; }
+        .category-header { background: linear-gradient(90deg, #b91c1c 0%, #7f1d1d 100%); padding: 10px 15px; border-radius: 10px; font-weight: 800; text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .btn-qty { background: #eab308; color: black; width: 42px; height: 42px; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-qty:active { transform: scale(0.9); }
+        .footer-cart { background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); border-top: 3px solid #b91c1c; }
+        .input-style { background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 8px; padding: 12px; width: 100%; outline: none; }
+        .input-style:focus { border-color: #eab308; }
+        .pulse { animation: pulse-red 2s infinite; }
+        @keyframes pulse-red { 0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body class="pb-72">
+
+    <div id="splash-screen">
+        <h1 class="logo-animada tracking-tighter">POINTS<br><span class="text-yellow-400">DA FOME</span></h1>
+        <p class="slogan-animado">O Sabor que Alimenta sua Fome!</p>
+        <div class="mt-12"><i class="fas fa-circle-notch fa-spin text-red-600 text-3xl"></i></div>
+    </div>
+
+    <header class="p-6 text-center bg-red-700 shadow-xl">
+        <h1 class="text-4xl font-black italic text-yellow-400 uppercase tracking-tighter">POINTS DA FOME</h1>
+        <p class="text-[10px] text-white font-bold uppercase mt-1"><i class="fas fa-map-marker-alt"></i> Rua Francisco Tomás da Silva, 422 - Jandira SP</p>
+        <p class="text-[10px] text-yellow-300 font-bold uppercase mt-1"><i class="fas fa-clock"></i> Terça a Domingo: 17:00 às 23:00</p>
+        <div class="mt-3"><span id="status-loja" class="bg-black/30 border border-white/10 px-4 py-2 rounded-full text-[10px] font-bold uppercase block w-fit mx-auto">Verificando...</span></div>
+    </header>
+
+    <main class="max-w-2xl mx-auto p-4 space-y-8">
+        
+        <section id="lanches">
+            <div class="category-header"><i class="fas fa-hamburger"></i> Lanches Especiais</div>
+            <div class="space-y-3">
+                <div class="item-card p-4" data-name="X-SALADA" data-price="15.00">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1"><span class="badge-number">01</span><span class="font-bold">X-SALADA</span><p class="text-yellow-500 font-bold">R$ 15,00</p></div>
+                        <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                    </div>
+                </div>
+                <div class="item-card p-4" data-name="X-CALABRESA" data-price="19.00">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1"><span class="badge-number">02</span><span class="font-bold">X-CALABRESA</span><p class="text-yellow-500 font-bold">R$ 19,00</p></div>
+                        <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                    </div>
+                </div>
+                <div class="item-card p-4" data-name="X-BACON" data-price="19.00">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1"><span class="badge-number">03</span><span class="font-bold">X-BACON</span><p class="text-yellow-500 font-bold">R$ 19,00</p></div>
+                        <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                    </div>
+                </div>
+                <div class="item-card p-4" data-name="X-TUDO" data-price="23.00">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1"><span class="badge-number">04</span><span class="font-bold text-yellow-400">X-TUDO COMPLETO</span><p class="text-red-500 font-bold font-black">R$ 23,00</p></div>
+                        <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hotdog">
+            <div class="category-header"><i class="fas fa-hotdog"></i> Hot Dog</div>
+            <div class="item-card p-4" data-name="HOT DOG" data-price="10.00">
+                <div class="flex justify-between items-center">
+                    <div class="flex-1"><span class="badge-number">05</span><span class="font-bold">HOT DOG</span><p class="text-yellow-500 font-bold">R$ 10,00</p></div>
+                    <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pasteis">
+            <div class="category-header"><i class="fas fa-utensils"></i> Pastéis</div>
+            <div id="pasteis-lista" class="space-y-3"></div>
+        </section>
+
+        <section id="salgados">
+            <div class="category-header"><i class="fas fa-drumstick-bite"></i> Salgados R$ 4,50</div>
+            <div id="salgados-lista" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </section>
+
+        <section id="batata">
+            <div class="category-header"><i class="fas fa-box"></i> Batata Frita</div>
+            <div class="space-y-3">
+                <div class="item-card p-4" data-name="BATATA PEQUENA" data-price="14.00">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1"><span class="badge-number">11</span><span class="font-bold">BATATA PEQUENA</span><p class="text-yellow-500 font-bold">R$ 14,00</p></div>
+                        <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                    </div>
+                </div>
+                <div class="item-card p-4" data-name="BATATA GRANDE" data-price="18.00">
+                    <div class="flex justify-between items-center">
+                        <div class="flex-1"><span class="badge-number">12</span><span class="font-bold">BATATA GRANDE</span><p class="text-yellow-500 font-bold">R$ 18,00</p></div>
+                        <div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="space-y-4 bg-[#111] p-5 rounded-2xl border border-red-900">
+            <div class="category-header !bg-none !p-0 !m-0 !mb-2 text-sm text-yellow-400">Dados do Cliente</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <input type="text" id="nome-cliente" class="input-style" placeholder="Nome Completo">
+                <input type="tel" id="tel-cliente" class="input-style" placeholder="WhatsApp">
+            </div>
+
+            <div class="category-header !bg-none !p-0 !m-0 !mb-2 text-sm text-yellow-400 mt-4">Entrega e Pagamento</div>
+            <select id="entrega" class="input-style" onchange="toggleEndereco(); renderTotal();">
+                <option value="0">Selecione a Região</option>
+                <option value="retirada">Retirada no Local (Grátis)</option>
+                <option value="4">Jandira (R$ 4,00)</option>
+                <option value="4">Itapevi (R$ 4,00)</option>
+                <option value="5">Barueri (R$ 5,00)</option>
+            </select>
+            <div id="campo-endereco" style="display: none;"><input type="text" id="endereco-cliente" class="input-style" placeholder="Rua, Número e Bairro"></div>
+            
+            <select id="pagamento" class="input-style" onchange="togglePix()">
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Pix">Pix</option>
+                <option value="Cartão (Débito)">Cartão (Débito)</option>
+                <option value="Cartão (Crédito)">Cartão (Crédito)</option>
+            </select>
+            <div id="pix-area" style="display:none;" class="bg-yellow-400 text-black p-4 rounded-lg text-center font-bold">
+                <p class="text-sm">CHAVE PIX: 404.008.338-59</p>
+                <p class="text-[10px] uppercase">Thaina Avelino</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-cart fixed bottom-0 inset-x-0 p-5 z-50">
+        <div class="max-w-2xl mx-auto">
+            <div class="flex justify-between items-end mb-3">
+                <button onclick="clearCart()" class="text-[10px] bg-red-600/20 text-red-500 border border-red-600/30 px-3 py-1 rounded-lg font-bold uppercase"><i class="fas fa-trash-alt mr-1"></i> Limpar Pedido</button>
+                <div class="text-right">
+                    <p class="text-[10px] text-gray-400 font-bold uppercase">Total do Pedido</p>
+                    <p id="total-val" class="text-2xl text-yellow-500 font-black italic">R$ 0,00</p>
+                </div>
+            </div>
+            <div id="container-botao"></div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = {};
+
+        window.addEventListener('load', () => { setTimeout(() => { document.getElementById('splash-screen').classList.add('hidden-splash'); }, 2800); });
+
+        // Listas Dinâmicas
+        const listPasteis = [
+            {n: "Pastel de Carne", p: 10, b: "06"}, {n: "Pastel de Queijo", p: 10, b: "07"},
+            {n: "Pastel de Pizza", p: 10, b: "08"}, {n: "Carne com Queijo", p: 12.5, b: "09"},
+            {n: "Calabresa com Queijo", p: 12.5, b: "10"}
+        ];
+        listPasteis.forEach(p => {
+            document.getElementById('pasteis-lista').innerHTML += `<div class="item-card p-4" data-name="${p.n}" data-price="${p.p}"><div class="flex justify-between items-center"><div class="flex-1"><span class="badge-number">${p.b}</span><span class="font-bold uppercase text-xs">${p.n}</span><p class="text-yellow-500 font-bold">R$ ${p.p.toFixed(2).replace('.',',')}</p></div><div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div></div></div>`;
+        });
+
+        const listSalgados = ["Coxinha", "Coxinha Frango/Catupiry", "Bolinho de Queijo", "Kibe", "Bolinho Carne com Ovo"];
+        listSalgados.forEach((s, i) => {
+            document.getElementById('salgados-lista').innerHTML += `<div class="item-card p-4" data-name="${s}" data-price="4.50"><div class="flex justify-between items-center"><div class="flex-1"><span class="badge-number">${13+i}</span><span class="font-bold text-xs uppercase">${s}</span><p class="text-yellow-500 font-bold">R$ 4,50</p></div><div class="flex items-center gap-3"><button onclick="updateQty(this, -1)" class="btn-qty">-</button><span class="qty font-bold text-lg">0</span><button onclick="updateQty(this, 1)" class="btn-qty">+</button></div></div></div>`;
+        });
+
+        function updateQty(btn, change) {
+            const container = btn.closest('[data-name]');
+            const name = container.getAttribute('data-name');
+            const price = parseFloat(container.getAttribute('data-price'));
+            const qtyLabel = container.querySelector('.qty');
+            let qty = parseInt(qtyLabel.innerText) + change;
+            if (qty < 0) qty = 0;
+            qtyLabel.innerText = qty;
+            if (qty > 0) cart[name] = { qty, price }; else delete cart[name];
+            renderTotal();
+        }
+
+        function clearCart() {
+            if(confirm("Deseja realmente limpar todos os itens do seu pedido?")) {
+                cart = {};
+                document.querySelectorAll('.qty').forEach(el => el.innerText = "0");
+                renderTotal();
+            }
+        }
+
+        function renderTotal() {
+            let total = 0;
+            for (let i in cart) total += cart[i].qty * cart[i].price;
+            const entregaVal = document.getElementById('entrega').value;
+            const taxa = (entregaVal === "retirada" || entregaVal === "0") ? 0 : parseFloat(entregaVal);
+            document.getElementById('total-val').innerText = `R$ ${(total + taxa).toLocaleString('pt-BR', {minimumFractionDigits: 2})}`;
+        }
+
+        function toggleEndereco() { document.getElementById('campo-endereco').style.display = (document.getElementById('entrega').value !== "0" && document.getElementById('entrega').value !== "retirada") ? "block" : "none"; }
+        function togglePix() { document.getElementById('pix-area').style.display = (document.getElementById('pagamento').value === "Pix") ? "block" : "none"; }
+
+        function checkHorario() {
+            const agora = new Date();
+            const hora = agora.getHours();
+            const dia = agora.getDay();
+            const aberto = (dia !== 1 && hora >= 17 && hora < 23);
+            const statusTag = document.getElementById('status-loja');
+            const btnBox = document.getElementById('container-botao');
+
+            if (aberto) {
+                statusTag.innerHTML = "● ABERTO AGORA";
+                statusTag.className = "bg-green-600/30 text-green-400 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest";
+                btnBox.innerHTML = `<button onclick="sendWhatsApp()" class="w-full bg-green-600 py-4 rounded-xl font-black pulse italic uppercase">Finalizar no WhatsApp</button>`;
+            } else {
+                statusTag.innerHTML = "● FECHADO (ABRIMOS ÀS 17:00)";
+                statusTag.className = "bg-red-600/30 text-red-400 px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-widest";
+                btnBox.innerHTML = `<button class="w-full bg-gray-700 py-4 rounded-xl font-black text-gray-500 uppercase" disabled>LOJA FECHADA</button>`;
+            }
+        }
+
+        function sendWhatsApp() {
+            const nome = document.getElementById('nome-cliente').value;
+            const tel = document.getElementById('tel-cliente').value;
+            const entregaVal = document.getElementById('entrega').value;
+            const local = document.getElementById('entrega').options[document.getElementById('entrega').selectedIndex].text;
+            const endereco = document.getElementById('endereco-cliente').value;
+            const pag = document.getElementById('pagamento').value;
+
+            if (!nome || !tel) return alert("Por favor, preencha seu Nome e WhatsApp!");
+            if (Object.keys(cart).length === 0) return alert("Escolha pelo menos um item!");
+            if (entregaVal === "0") return alert("Selecione a região de entrega!");
+            if (entregaVal !== "retirada" && !endereco) return alert("Informe seu endereço!");
+            
+            let msg = `*🍔 NOVO PEDIDO - POINTS DA FOME*%0A%0A`;
+            msg += `👤 *CLIENTE:* ${nome}%0A`;
+            msg += `📞 *CONTATO:* ${tel}%0A%0A`;
+            msg += `*ITENS:*%0A`;
+            for (let i in cart) msg += `✅ *${cart[i].qty}x* ${i}%0A`;
+            msg += `%0A📍 *ENTREGA:* ${local}%0A`;
+            if(entregaVal !== "retirada") msg += `🏠 *ENDEREÇO:* ${endereco}%0A`;
+            else msg += `🏢 *RETIRADA NA LOJA*%0A`;
+            msg += `💳 *PAGAMENTO:* ${pag}%0A`;
+            msg += `💰 *TOTAL FINAL:* ${document.getElementById('total-val').innerText}`;
+            
+            window.open(`https://wa.me/5511960227317?text=${msg}`);
+        }
+
+        checkHorario(); 
+        setInterval(checkHorario, 30000);
+    </script>
+</body>
+</html>
